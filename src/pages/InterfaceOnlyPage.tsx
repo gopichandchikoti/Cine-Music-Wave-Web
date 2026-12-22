@@ -14,8 +14,8 @@ export function InterfaceOnlyPage() {
         <p>
           <a href={SOURCE_URL}>{copy.interfaceOnly.action}</a>
         </p>
+        <SiteFooter />
       </main>
-      <SiteFooter />
     </div>
   )
 }

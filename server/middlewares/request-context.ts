@@ -25,7 +25,7 @@ const errorStatus = (error: unknown): number => {
 const errorMessage = (status: number): string => {
   if (status === 413) return 'The request is too large.'
   if (status === 400) return 'The request body is invalid.'
-  return 'The study library could not complete that request.'
+  return 'Cine Music Wave could not complete that request.'
 }
 
 /** The last handler: a stable error body with no stack, SQL, path or provider detail. Diagnostics go to the server log only. */

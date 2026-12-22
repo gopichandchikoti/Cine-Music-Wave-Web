@@ -6,6 +6,12 @@
     "description": "Your personal cinema and music library.",
     "noScript": "Cine Music Wave needs JavaScript to run. Turn it on in your browser settings, then reload this page."
   },
+  "interfaceOnly": {
+    "title": "This page is only the interface",
+    "whatItIs": "Cine Music Wave plays films and music from a folder on the computer that runs it. This website has no media server behind it, so there is nothing to sign in to or play here.",
+    "howToTry": "To use it, run it on your own computer with your own files. The setup takes a few commands.",
+    "action": "Setup guide and source code on GitHub"
+  },
   "api": {
     "requestFailedWithStatusValue": "Request failed with status {value0}.",
     "theProviderUrlIsInvalid": "The provider URL is invalid."

@@ -1,12 +1,27 @@
 [
   {
+    "name": "@fontsource-variable/dm-sans",
+    "version": "5.3.0",
+    "license": "OFL-1.1"
+  },
+  {
+    "name": "@fontsource-variable/fraunces",
+    "version": "5.3.0",
+    "license": "OFL-1.1"
+  },
+  {
+    "name": "@fontsource/dm-mono",
+    "version": "5.3.0",
+    "license": "OFL-1.1"
+  },
+  {
     "name": "accepts",
     "version": "2.0.0",
     "license": "MIT"
   },
   {
     "name": "body-parser",
-    "version": "2.3.0",
+    "version": "2.4.0",
     "license": "MIT"
   },
   {
@@ -25,18 +40,23 @@
     "license": "MIT"
   },
   {
+    "name": "compressible",
+    "version": "2.0.18",
+    "license": "MIT"
+  },
+  {
+    "name": "compression",
+    "version": "1.8.2",
+    "license": "MIT"
+  },
+  {
     "name": "content-disposition",
-    "version": "1.1.0",
+    "version": "2.0.1",
     "license": "MIT"
   },
   {
     "name": "content-type",
     "version": "2.1.0",
-    "license": "MIT"
-  },
-  {
-    "name": "content-type",
-    "version": "1.0.5",
     "license": "MIT"
   },
   {
@@ -51,12 +71,22 @@
   },
   {
     "name": "debug",
+    "version": "2.6.9",
+    "license": "MIT"
+  },
+  {
+    "name": "debug",
     "version": "4.4.3",
     "license": "MIT"
   },
   {
     "name": "depd",
     "version": "2.0.0",
+    "license": "MIT"
+  },
+  {
+    "name": "destroy",
+    "version": "1.2.0",
     "license": "MIT"
   },
   {
@@ -101,7 +131,7 @@
   },
   {
     "name": "express",
-    "version": "5.2.1",
+    "version": "5.3.0",
     "license": "MIT"
   },
   {
@@ -221,7 +251,17 @@
   },
   {
     "name": "ms",
+    "version": "2.0.0",
+    "license": "MIT"
+  },
+  {
+    "name": "ms",
     "version": "2.1.3",
+    "license": "MIT"
+  },
+  {
+    "name": "negotiator",
+    "version": "0.6.4",
     "license": "MIT"
   },
   {
@@ -237,6 +277,11 @@
   {
     "name": "on-finished",
     "version": "2.4.1",
+    "license": "MIT"
+  },
+  {
+    "name": "on-headers",
+    "version": "1.1.0",
     "license": "MIT"
   },
   {
@@ -266,7 +311,7 @@
   },
   {
     "name": "qs",
-    "version": "6.16.0",
+    "version": "6.17.2",
     "license": "BSD-3-Clause"
   },
   {
@@ -292,6 +337,11 @@
   {
     "name": "router",
     "version": "2.2.0",
+    "license": "MIT"
+  },
+  {
+    "name": "safe-buffer",
+    "version": "5.2.1",
     "license": "MIT"
   },
   {
@@ -342,6 +392,11 @@
   {
     "name": "statuses",
     "version": "2.0.2",
+    "license": "MIT"
+  },
+  {
+    "name": "supports-color",
+    "version": "11.0.0",
     "license": "MIT"
   },
   {

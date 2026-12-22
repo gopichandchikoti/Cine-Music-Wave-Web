@@ -8,7 +8,9 @@ server that authorises requests and streams files from a confined media root.
 This is a standalone extraction of Study Library's entertainment features.
 Study, Markdown and Learning are not mounted here. The separate native mobile
 app has its own data and permission model; it is not this website in a wrapper.
-**Live demo:** https://cine-music-wave-web.vercel.app
+
+**Hosted page:** https://cine-music-wave-web.vercel.app shows the interface shell only. It has no
+server or media behind it, so it explains how to run the app and offers no sign-in.
 
 ## Features
 
@@ -118,13 +120,17 @@ for source media or account backups. Read [SECURITY.md](SECURITY.md) and
 | `pnpm check`                                               | TypeScript, oxlint and Biome formatting.                                                    |
 | `pnpm test:auth`, `pnpm test:server`, `pnpm test:security` | Account, server and adversarial request checks.                                             |
 | `pnpm test:watch`, `pnpm test:music`, `pnpm test:motion`   | Media rules and UI motion checks.                                                           |
+| `pnpm test`                                                | All of the server and model suites above, as CI runs them.                                  |
 | `pnpm build`                                               | Production compilation, browser assets and compression twins.                               |
 | `pnpm test:build`                                          | Output/budget checks after building.                                                        |
+| `pnpm test:smoke`                                          | Chrome journeys on the built client: sign-up to sign-in, and the page without a server.     |
 | `pnpm audit:standards`, `pnpm deps:audit`                  | Static standards review and production advisories.                                          |
 | `pnpm test:e2e`                                            | Browser parity/playback suite with its documented running services and authorised fixtures. |
 
 Browser parity tests need the required running apps and real media fixtures.
-A successful build does not establish codec support or real playback. Dated
+`pnpm test:smoke` needs neither; set `PLAYWRIGHT_CHANNEL=msedge` to use Edge.
+`webpack` is pinned to 5.111.1: 5.114.1 compiled this app to a page that stayed empty.
+Run the smoke test when changing it. A successful build does not establish codec support or real playback. Dated
 results and incomplete checks are recorded in [VALIDATION.md](VALIDATION.md).
 
 ## Production and operation

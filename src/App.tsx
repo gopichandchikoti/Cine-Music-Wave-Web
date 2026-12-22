@@ -1,11 +1,12 @@
 import { Suspense, lazy, useEffect, useLayoutEffect, useState } from 'react'
 import type { AppMode, AuthSessionResponse, ReadingScale, Theme } from './@types'
-import { fetchSession, logout } from './api'
+import { ApiError, fetchSession, logout } from './api'
 import { AuthGate } from './features/auth/AuthGate'
 import { ProfileMenu } from './features/auth/ProfileMenu'
 import { MusicDock } from './features/music/MusicDock'
 import { useMusic } from './features/music/musicContext'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
+import { InterfaceOnlyPage } from './pages/InterfaceOnlyPage'
 import { LegalPage } from './pages/LegalPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { modePath, navigate, routeForPath, usePathname } from './routes'
@@ -34,6 +35,8 @@ export default function App() {
   const route = routeForPath(pathname)
   const [session, setSession] = useState<AuthSessionResponse | null>(null)
   const [error, setError] = useState<string | null>(null)
+  /** The page is served without the API behind it, as on the public demo, so retrying cannot help. */
+  const [interfaceOnly, setInterfaceOnly] = useState(false)
   const [theme, setTheme] = useState<Theme>(storedTheme)
   const [scale, setScale] = useState<ReadingScale>('standard')
   const { setAccount } = useMusic()
@@ -44,8 +47,10 @@ export default function App() {
       .then((value) => {
         if (!controller.signal.aborted) setSession(value)
       })
-      .catch(() => {
-        if (!controller.signal.aborted) setError('The account service could not be reached. Please retry.')
+      .catch((problem: unknown) => {
+        if (controller.signal.aborted) return
+        if (problem instanceof ApiError && problem.status === 404) setInterfaceOnly(true)
+        else setError('The account service could not be reached. Please retry.')
       })
     return () => controller.abort()
   }, [])
@@ -73,6 +78,8 @@ export default function App() {
 
   if (route === 'privacy' || route === 'terms') return <LegalPage document={route} />
   if (route === 'not-found') return <NotFoundPage />
+
+  if (interfaceOnly) return <InterfaceOnlyPage />
 
   if (!session) {
     return (

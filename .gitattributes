@@ -1,0 +1,7 @@
+# Biome requires LF, so a Windows checkout must not turn it into CRLF.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary

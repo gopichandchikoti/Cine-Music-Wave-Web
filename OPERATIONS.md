@@ -58,8 +58,8 @@ the filesystem handler: Webpack emits hidden maps into dist. No .env, local
 catalog, database or media belongs in this deployment.
 
 This configuration deploys the web client only. It does not run pnpm serve or
-server/index.ts. With no backend, the existing app reports that the account
-service could not be reached; Privacy and Terms remain public client routes.
+server/index.ts. With no backend, `/api` answers 404 and the app says that the site is
+only the interface, with a link to the setup guide; Privacy and Terms remain public client routes.
 The owner confirmed on 2026-10-28 that no hosted backend exists. Accounts,
 playlists and streaming are not ready merely because Vercel reports Ready.
 

@@ -48,6 +48,15 @@
   line-height: 1.7;
 }
 
+.legal-body p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--teal);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
 .legal-body .legal-updated {
   margin-bottom: 24px;
   color: var(--muted);

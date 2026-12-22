@@ -98,7 +98,7 @@ export async function startAccountServer(overrides: Record<string, string> = {})
   })
   const { app, close } = await createApp(config)
   const server = await new Promise<Server>((resolve) => {
-    const listening = app.listen(0, '127.0.0.1', () => resolve(listening))
+    const listening = app.listen(Number(overrides.PORT ?? 0), '127.0.0.1', () => resolve(listening))
   })
   const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
   let counter = 0
